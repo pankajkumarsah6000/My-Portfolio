@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>protfolip website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+    
+    
+</head>
+<body> 
+    
+    <div id="header">
+          <div class="container">
+              <nav>
+                  <img src="imagep/logo.jpg" class="logo">
+                  
+                      <ul id="sidemenu">
+                          <li><a href="#header">Home</a></li>
+                          <li><a href="#about">About</a></li>
+                          <li><a href="#My SKill">SKill</a></li>
+                          <li><a href="#protfolio">Work</a></li>
+                          <li><a href="#contact">Contact</a></li>
+                          <i class="fas fa-xmark" onclick="closemenu()"></i>
+                     </ul>
+                     <i class="fas fa-bars" onclick="openmenu()"></i>
+              </nav>
+
+        <div class="header-text">
+            
+            <p> Dream to Destination</p> 
+            <h1>Hii I'm <span>Pankaj</span><br>Kumar Sah From Darbhanga </h1>
+        </div>
+
+             
+          </div> 
+    </div>
+
+<!----------------------------about----------------------------->
+    <div id="about">
+         <div class="container">
+            <div class="row">
+
+                <div class="about-col-1"> 
+                    <img src="imagep/hi.png">
+                </div>
+
+                <div class="about-col-2"> 
+                    <h1 class="sub-tittle">About Me</h1>
+                    <p class="para">I'm a web developer with experience in front-end and back-end technologies. I love building scalable and efficient web applications.</p>
+                    <p>Skills: HTML, CSS, JavaScript, React, Node.js, Git, etc.</p>
+                    <div class="tab-titles">
+                        <p class="tab-links active-link" onclick="opentab('skills')">Experience</p>
+                        <p class="tab-links" onclick=" opentab('experience')">Achievement</p>
+                     <p class="tab-links" onclick=" opentab('education')">Education</p>
+                    </div>
+                    <div class="tab-contents active-tab" id="skills">
+                        <ul>
+                            <li><span>Web Development</span> <br> Proficient in creating responsive and user-friendly websites.</li>
+                            <li><span>web Development</span> <br> Hands-on experience in HTML, CSS, JavaScript, and Python. </li> 
+                            <li><span>Web Development</span> <br> Developed a fully functional website, showcasing skills in front-end and back-end development. </li>
+                            
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-contents" id="experience">
+                        <ul>
+                            <li><span>Python certificate</span> <br> Completed a comprehensive course and received certification for Python programming from infosys.</li> 
+                            <li><span>Introduction of web developement</span> <br> Completed a comprehensive course and received certification from greate learning academy.</li> 
+                            <li><span>MS Office</span> <br>Skilled in using MS Word and MS Excel for documentation, data analysis, and reporting. </li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-contents" id="education">
+                        <ul>
+                            <li><span>10th</span> <br>i am done my 10th from BSEB board with 62%.</li> 
+                            <li><span>12th</span> <br> i am done my 12th from BSEB board with 55%.
+                            </li> 
+                            <li><span>Bachelor of Computer Applications (BCA)</span> <br> i am pursuing BCA from ISM Patna </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+         </div>
+    </div>
+
+<!-------------------------------------------------------Services------------------------------------------->
+
+<div id="My SKill">
+
+       <div class="container">
+           
+           <h1 class="sub-tittle">My Skill</h1>
+           <div class="services-list">
+
+               <div>
+                   <i class="fa-solid fa-code"></i>
+                   <h2>Python Programming</h2>
+                   <p>I have a strong foundation in Python programming, with expertise in writing clean, efficient, and well-documented code. My skills include developing scripts, automating tasks, and building functional applications. I have experience working with Python libraries and frameworks, enabling me to create robust solutions for various use cases. My certification in Python programming further validates my proficiency in this versatile language.</p>
+                 
+               </div>
+
+               <div>
+                   <i class="fa-solid fa-hashtag"></i>
+                   <h2>Web Development</h2>
+                   <p>As a web developer, I specialize in designing and building responsive, visually appealing, and user-friendly websites. I have a thorough understanding of HTML, CSS, and JavaScript, which allows me to create engaging front-end interfaces. Additionally, I have experience with back-end programming using Python, enabling me to develop dynamic and functional web applications. I am skilled at troubleshooting, optimizing website performance, and ensuring cross-platform compatibility.</p>
+                   
+               </div>
+
+               <div>
+                   <i class="fa-solid fa-palette"></i>
+                   <h2>Game Development</h2>
+                   <p>I possess a keen interest in game development and have explored creating interactive and engaging games. My knowledge of programming languages like Python and JavaScript, along with an understanding of game design principles, allows me to develop simple yet captivating games. I am eager to expand my expertise in this field by exploring game engines and enhancing my skills in creating immersive gaming experiences. </p>
+                  
+               </div>  
+            </div>
+       </div>
+</div> 
+
+<!--------------------------------------Feedback--------------------------------------------->
+
+<div id="protfolio">
+    <div class="container">
+        <h1 class="sub-tittle">My Work</h1>
+        
+        <div class="work-list">
+
+             <div class="work">
+                 <img src="imagep/software-developer-6521720_640.jpg">
+                    <div class="layer">
+                      <h3>My Work 1</h3>
+                      <p>Developed an engaging and interactive game using Python and JavaScript. Focused on creating an enjoyable user experience  <br>⭐⭐⭐⭐⭐</p>
+                       <a href="#"> <i class="fa-solid fa-up-right-from-square"></i> </a>
+                   </div>
+             </div>
+
+
+             <div class="work">
+                <img src="imagep/web-1045994_640.jpg">
+                    <div class="layer">
+                        <h3>My Work 2</h3>
+                        <p>Designed and built a personal portfolio website to showcase skills, projects, and achievements. The website features a clean, responsive design <br>⭐⭐⭐⭐⭐</p>
+                        <a href="#"> <i class="fa-solid fa-up-right-from-square"></i> </a>
+                    </div>
+            </div>
+
+
+            <div class="work">
+                <img src="imagep/photos-7666143_1280.webp">
+                    <div class="layer">
+                        <h3>My Work 3</h3>
+                        <p>Created an album file project, demonstrating creativity and organizational skills. Combined technical knowledge with design elements to deliver a visually appealing and functional output. <br>⭐⭐⭐⭐⭐</p>
+                        <a href="#"> <i class="fa-solid fa-up-right-from-square"></i> </a>
+                    </div>
+            </div>
+            </div>
+                
+            </div>
+        <!--</div>
+         <a href="#" class="btn"> See More</a>
+     </div> -->
+
+</div>
+
+<!---------------------------------------- Contact---------------------------------------------------->
+
+<div id="contact">
+     <div class="container">
+        <div class="row">
+
+            <div class="contact-left">
+                <h1 class="sub-tittle">Contact Me</h1>
+                <p> <i class="fa-solid fa-envelope"></i> pk0520342@gmail.com</p>
+                <p> <i class="fa-solid fa-square-phone"></i> +91 6207315936</p>
+                <p><a href="https://www.linkedin.com/feed/" target="_blank"><i class="fa-brands fa-linkedin"></i><b>Click To Go To My Linkedin Profile</b></a></p>
+
+                    <div class="social-icons">
+                        <a href="https://facebbok.com/"><i class="fa-solid fa-envelope"></i> </a>
+                         <a href=""> <i class="fa-solid fa-square-phone"></i> </a>
+                         <a href=""> <i class="fa-regular fa-message"></i>" </a>
+                     </div>
+
+                     <a href="imagep/pankaj resume.pdf" download class="btn btn2"> CV Downlode </a> <!-- attach downloadable file through button-->
+
+            </div>
+
+
+            <div class="contact-right">
+                  <form name="submit-to-google-sheet">
+                    <input type="text" name="Name" placeholder="Your Name" required>
+                    <input type="email" name="Email" placeholder="Your email" required>
+                    <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
+                    <button type="submit" class="btn btn2"> Submit </button>
+                  </form>
+                  <span id="msg"></span>
+            </div>
+        </div>
+     </div>
+
+
+     <div class="copyright">
+        <p>Copyright <i class="fa-regular fa-copyright"></i> Pks All Right Reserved <i class="fa-solid fa-heart"></i></p>
+     </div>
+
+</div>
+
+
+
+
+    <script>
+        var tablinks= document.getElementsByClassName("tab-links");
+        var tabcontents= document.getElementsByClassName("tab-contents");
+        function opentab(tabname){
+            for(tablink of tablinks){
+                tablink.classList.remove("active-link");
+            }
+
+            for(tabcontent of tabcontents){
+                tabcontent.classList.remove("active-tab");
+            }
+            event.currentTarget.classList.add("active-link");
+            document.getElementById(tabname).classList.add("active-tab") }       
+        </script>
+
+
+ <script>
+       var sidemenu = document.getElementById("sidemenu");
+       function openmenu(){
+        sidemenu.style.right="0";}
+
+       function closemenu(){
+        sidemenu.style.right="-200px";}
+
+ </script>
+
+<script>
+    const scriptURL ='https://script.google.com/macros/s/AKfycbzdoeL02wtgwp4QXfbgRdGxGFYC5FmqsbCIjKSS7vHl13oTSUwtvTwFhfVmTaHyFMIf/exec'
+   const form = document.forms['submit-to-google-sheet']
+   const msg = document.getElementById("msg")
+    form.addEventListener('submit', e => {
+      e.preventDefault()
+      fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+        .then(response => {
+            msg.innerHTML = "Message Send Successfully"
+            setTimeout(function(){
+                msg.innerHTML = ""
+            },5000)
+            form.reset()
+        })
+        .catch(error => console.error('Error!', error.message))
+    })
+  </script>
+
+
+
+</body>
+</html>
