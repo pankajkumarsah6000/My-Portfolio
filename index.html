@@ -1,260 +1,294 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>protfolip website</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Pankaj Kumar Sah — BCA graduate, web developer, and creator of the Smart Campus Management System.">
+    <meta name="theme-color" content="#090c11">
+    <title>Pankaj Kumar Sah | Web Developer</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
-    
-    
+    <script src="script.js" defer></script>
 </head>
-<body> 
-    
-    <div id="header">
-          <div class="container">
-              <nav>
-                  <img src="imagep/logo.jpg" class="logo">
-                  
-                      <ul id="sidemenu">
-                          <li><a href="#header">Home</a></li>
-                          <li><a href="#about">About</a></li>
-                          <li><a href="#My SKill">SKill</a></li>
-                          <li><a href="#protfolio">Work</a></li>
-                          <li><a href="#contact">Contact</a></li>
-                          <i class="fas fa-xmark" onclick="closemenu()"></i>
-                     </ul>
-                     <i class="fas fa-bars" onclick="openmenu()"></i>
-              </nav>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-        <div class="header-text">
-            
-            <p> Dream to Destination</p> 
-            <h1>Hii I'm <span>Pankaj</span><br>Kumar Sah From Darbhanga </h1>
-        </div>
+    <header class="site-header">
+        <nav class="container nav-shell" aria-label="Primary navigation">
+            <a class="brand" href="#home" aria-label="Pankaj Kumar Sah, home">
+                <img src="imagep/logo.jpg" alt="" width="80" height="48">
+                <span>Pankaj <strong>Sah</strong></span>
+            </a>
 
-             
-          </div> 
-    </div>
+            <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
 
-<!----------------------------about----------------------------->
-    <div id="about">
-         <div class="container">
-            <div class="row">
+            <div class="primary-nav" id="primary-nav">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#education">Education</a>
+                <a href="#projects">Projects</a>
+                <a href="#certifications">Certifications</a>
+                <a class="nav-contact" href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
 
-                <div class="about-col-1"> 
-                    <img src="imagep/hi.png">
-                </div>
-
-                <div class="about-col-2"> 
-                    <h1 class="sub-tittle">About Me</h1>
-                    <p class="para">I'm a web developer with experience in front-end and back-end technologies. I love building scalable and efficient web applications.</p>
-                    <p>Skills: HTML, CSS, JavaScript, React, Node.js, Git, etc.</p>
-                    <div class="tab-titles">
-                        <p class="tab-links active-link" onclick="opentab('skills')">Experience</p>
-                        <p class="tab-links" onclick=" opentab('experience')">Achievement</p>
-                     <p class="tab-links" onclick=" opentab('education')">Education</p>
+    <main id="main">
+        <section class="hero-section" id="home" aria-labelledby="hero-title">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="eyebrow-mark"></span> BCA Graduate <span aria-hidden="true">·</span> Web Development</p>
+                    <h1 id="hero-title">Hi, I’m<br><span>Pankaj Kumar Sah.</span></h1>
+                    <p class="hero-intro">I build practical web experiences and applications, with a focus on clear interfaces, thoughtful details, and useful technology.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#projects">Explore my projects <span aria-hidden="true">↗</span></a>
+                        <a class="button button-secondary" href="imagep/pankaj%20resume.pdf" download="Pankaj-Kumar-Sah-Resume.pdf">Download resume <span aria-hidden="true">↓</span></a>
                     </div>
-                    <div class="tab-contents active-tab" id="skills">
-                        <ul>
-                            <li><span>Web Development</span> <br> Proficient in creating responsive and user-friendly websites.</li>
-                            <li><span>web Development</span> <br> Hands-on experience in HTML, CSS, JavaScript, and Python. </li> 
-                            <li><span>Web Development</span> <br> Developed a fully functional website, showcasing skills in front-end and back-end development. </li>
-                            
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="tab-contents" id="experience">
-                        <ul>
-                            <li><span>Python certificate</span> <br> Completed a comprehensive course and received certification for Python programming from infosys.</li> 
-                            <li><span>Introduction of web developement</span> <br> Completed a comprehensive course and received certification from greate learning academy.</li> 
-                            <li><span>MS Office</span> <br>Skilled in using MS Word and MS Excel for documentation, data analysis, and reporting. </li>
-                        </ul>
-                    </div>
-
-                    <div class="tab-contents" id="education">
-                        <ul>
-                            <li><span>10th</span> <br>i am done my 10th from BSEB board with 62%.</li> 
-                            <li><span>12th</span> <br> i am done my 12th from BSEB board with 55%.
-                            </li> 
-                            <li><span>Bachelor of Computer Applications (BCA)</span> <br> i am pursuing BCA from ISM Patna </li>
-                        </ul>
+                    <div class="hero-meta">
+                        <span>Based in Darbhanga, Bihar</span>
+                        <span>Interested in web technology and machine learning</span>
                     </div>
                 </div>
 
+                <figure class="hero-visual">
+                    <div class="portrait-glow"></div>
+                    <img class="hero-portrait" src="imagep/pankaj-first-page.png" alt="Portrait of Pankaj Kumar Sah" width="645" height="1280">
+                    <figcaption class="portrait-caption"><span class="caption-dot"></span> Pankaj Kumar Sah <span>·</span> Developer</figcaption>
+                </figure>
             </div>
-         </div>
-    </div>
+            <a class="scroll-cue" href="#about" aria-label="Scroll to About Me"><span></span> Scroll to explore</a>
+        </section>
 
-<!-------------------------------------------------------Services------------------------------------------->
-
-<div id="My SKill">
-
-       <div class="container">
-           
-           <h1 class="sub-tittle">My Skill</h1>
-           <div class="services-list">
-
-               <div>
-                   <i class="fa-solid fa-code"></i>
-                   <h2>Python Programming</h2>
-                   <p>I have a strong foundation in Python programming, with expertise in writing clean, efficient, and well-documented code. My skills include developing scripts, automating tasks, and building functional applications. I have experience working with Python libraries and frameworks, enabling me to create robust solutions for various use cases. My certification in Python programming further validates my proficiency in this versatile language.</p>
-                 
-               </div>
-
-               <div>
-                   <i class="fa-solid fa-hashtag"></i>
-                   <h2>Web Development</h2>
-                   <p>As a web developer, I specialize in designing and building responsive, visually appealing, and user-friendly websites. I have a thorough understanding of HTML, CSS, and JavaScript, which allows me to create engaging front-end interfaces. Additionally, I have experience with back-end programming using Python, enabling me to develop dynamic and functional web applications. I am skilled at troubleshooting, optimizing website performance, and ensuring cross-platform compatibility.</p>
-                   
-               </div>
-
-               <div>
-                   <i class="fa-solid fa-palette"></i>
-                   <h2>Game Development</h2>
-                   <p>I possess a keen interest in game development and have explored creating interactive and engaging games. My knowledge of programming languages like Python and JavaScript, along with an understanding of game design principles, allows me to develop simple yet captivating games. I am eager to expand my expertise in this field by exploring game engines and enhancing my skills in creating immersive gaming experiences. </p>
-                  
-               </div>  
-            </div>
-       </div>
-</div> 
-
-<!--------------------------------------Feedback--------------------------------------------->
-
-<div id="protfolio">
-    <div class="container">
-        <h1 class="sub-tittle">My Work</h1>
-        
-        <div class="work-list">
-
-             <div class="work">
-                 <img src="imagep/software-developer-6521720_640.jpg">
-                    <div class="layer">
-                      <h3>My Work 1</h3>
-                      <p>Developed an engaging and interactive game using Python and JavaScript. Focused on creating an enjoyable user experience  <br>⭐⭐⭐⭐⭐</p>
-                       <a href="#"> <i class="fa-solid fa-up-right-from-square"></i> </a>
-                   </div>
-             </div>
-
-
-             <div class="work">
-                <img src="imagep/web-1045994_640.jpg">
-                    <div class="layer">
-                        <h3>My Work 2</h3>
-                        <p>Designed and built a personal portfolio website to showcase skills, projects, and achievements. The website features a clean, responsive design <br>⭐⭐⭐⭐⭐</p>
-                        <a href="#"> <i class="fa-solid fa-up-right-from-square"></i> </a>
+        <section class="content-section about-section" id="about" aria-labelledby="about-title">
+            <div class="container about-grid">
+                <div class="section-heading">
+                    <p class="section-kicker">01 / Introduction</p>
+                    <h2 id="about-title">About <span>Me</span></h2>
+                </div>
+                <div class="about-copy">
+                    <p class="about-lead">I’m a BCA graduate from Aryabhatta Knowledge University with hands-on experience building responsive websites and full-stack applications.</p>
+                    <p>I enjoy turning ideas into useful digital products, learning new technologies, and paying attention to the details that make software easier to use. My recent work includes a role-based campus management platform, and I’m interested in continuing to grow across web development and machine learning.</p>
+                    <div class="about-highlights">
+                        <div>
+                            <span class="highlight-number">01</span>
+                            <span>Build with purpose</span>
+                        </div>
+                        <div>
+                            <span class="highlight-number">02</span>
+                            <span>Learn by making</span>
+                        </div>
+                        <div>
+                            <span class="highlight-number">03</span>
+                            <span>Keep improving</span>
+                        </div>
                     </div>
+                </div>
             </div>
+        </section>
 
+        <section class="content-section skills-section" id="skills" aria-labelledby="skills-title">
+            <div class="container">
+                <div class="section-heading section-heading-centered">
+                    <p class="section-kicker">02 / What I work with</p>
+                    <h2 id="skills-title">Technical <span>Skills</span></h2>
+                    <p class="section-description">Technologies used in my coursework and projects.</p>
+                </div>
 
-            <div class="work">
-                <img src="imagep/photos-7666143_1280.webp">
-                    <div class="layer">
-                        <h3>My Work 3</h3>
-                        <p>Created an album file project, demonstrating creativity and organizational skills. Combined technical knowledge with design elements to deliver a visually appealing and functional output. <br>⭐⭐⭐⭐⭐</p>
-                        <a href="#"> <i class="fa-solid fa-up-right-from-square"></i> </a>
+                <div class="skills-panel">
+                    <div class="skill-tabs" role="tablist" aria-label="Technical skill categories">
+                        <button class="skill-tab" id="tab-languages" type="button" role="tab" aria-selected="true" aria-controls="panel-languages" tabindex="0" data-skill-tab="languages">Languages</button>
+                        <button class="skill-tab" id="tab-frontend" type="button" role="tab" aria-selected="false" aria-controls="panel-frontend" tabindex="-1" data-skill-tab="frontend">Frontend</button>
+                        <button class="skill-tab" id="tab-backend" type="button" role="tab" aria-selected="false" aria-controls="panel-backend" tabindex="-1" data-skill-tab="backend">Backend</button>
+                        <button class="skill-tab" id="tab-tools" type="button" role="tab" aria-selected="false" aria-controls="panel-tools" tabindex="-1" data-skill-tab="tools">Tools</button>
                     </div>
+
+                    <div class="skill-content">
+                        <div class="skill-panel" id="panel-languages" role="tabpanel" aria-labelledby="tab-languages" data-skill-panel="languages">
+                            <h3>Programming languages</h3>
+                            <p>Languages I have used to build coursework and project features.</p>
+                            <ul class="skill-list">
+                                <li>Java</li>
+                                <li>Python</li>
+                                <li>JavaScript</li>
+                            </ul>
+                        </div>
+                        <div class="skill-panel" id="panel-frontend" role="tabpanel" aria-labelledby="tab-frontend" data-skill-panel="frontend" hidden>
+                            <h3>Frontend</h3>
+                            <p>Building responsive interfaces and browser-based applications.</p>
+                            <ul class="skill-list">
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>React</li>
+                                <li>Tailwind CSS</li>
+                                <li>Vite</li>
+                            </ul>
+                        </div>
+                        <div class="skill-panel" id="panel-backend" role="tabpanel" aria-labelledby="tab-backend" data-skill-panel="backend" hidden>
+                            <h3>Backend</h3>
+                            <p>Backend technologies used in the Smart Campus Management System.</p>
+                            <ul class="skill-list">
+                                <li>Spring Boot</li>
+                                <li>REST APIs</li>
+                                <li>Spring Security</li>
+                                <li>JWT</li>
+                                <li>JPA</li>
+                            </ul>
+                        </div>
+                        <div class="skill-panel" id="panel-tools" role="tabpanel" aria-labelledby="tab-tools" data-skill-panel="tools" hidden>
+                            <h3>Tools and data</h3>
+                            <p>Tools and services used across my projects.</p>
+                            <ul class="skill-list">
+                                <li>Git</li>
+                                <li>H2 Database</li>
+                                <li>OpenWeatherMap API</li>
+                                <li>MS Word</li>
+                                <li>MS Excel</li>
+                                <li>PowerPoint</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
             </div>
+        </section>
+
+        <section class="content-section education-section" id="education" aria-labelledby="education-title">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-kicker">03 / Learning path</p>
+                    <h2 id="education-title">Education</h2>
+                </div>
+                <div class="education-list">
+                    <article class="education-card">
+                        <span class="education-date">2022 — 2025</span>
+                        <div>
+                            <h3>Bachelor of Computer Applications</h3>
+                            <p>Aryabhatta Knowledge University</p>
+                        </div>
+                        <span class="education-type">Undergraduate degree</span>
+                    </article>
+                    <article class="education-card">
+                        <span class="education-date">2021 — 2022</span>
+                        <div>
+                            <h3>Higher Secondary</h3>
+                            <p>Bihar School Examination Board</p>
+                        </div>
+                        <span class="education-type">Class XII</span>
+                    </article>
+                </div>
             </div>
-                
+        </section>
+
+        <section class="content-section projects-section" id="projects" aria-labelledby="projects-title">
+            <div class="container">
+                <div class="section-heading projects-heading">
+                    <div>
+                        <p class="section-kicker">04 / Selected work</p>
+                        <h2 id="projects-title">Projects</h2>
+                    </div>
+                    <p class="section-description">A selection of applications I’ve worked on.</p>
+                </div>
+
+                <div class="project-grid">
+                    <article class="project-card project-card-featured">
+                        <div class="project-topline">
+                            <span class="project-index">01</span>
+                            <span class="project-label">Full-stack application</span>
+                        </div>
+                        <h3>Smart Campus Management System</h3>
+                        <p>A role-based campus platform for students, faculty, administrators, and parents. It brings together attendance, assignments, exams, fees, timetables, complaints, and notifications.</p>
+                        <ul class="project-tags" aria-label="Technologies used">
+                            <li>React</li>
+                            <li>Java</li>
+                            <li>Spring Boot</li>
+                            <li>JWT</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://github.com/pankajkumarsah6000/Smart-Campus-Management-System" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-topline">
+                            <span class="project-index">02</span>
+                            <span class="project-label">Web application</span>
+                        </div>
+                        <h3>Weather App</h3>
+                        <p>A responsive city weather app that retrieves and displays current weather data using the OpenWeatherMap API.</p>
+                        <ul class="project-tags" aria-label="Technologies used">
+                            <li>JavaScript</li>
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>OpenWeatherMap API</li>
+                        </ul>
+                    </article>
+                </div>
             </div>
-        <!--</div>
-         <a href="#" class="btn"> See More</a>
-     </div> -->
+        </section>
 
-</div>
-
-<!---------------------------------------- Contact---------------------------------------------------->
-
-<div id="contact">
-     <div class="container">
-        <div class="row">
-
-            <div class="contact-left">
-                <h1 class="sub-tittle">Contact Me</h1>
-                <p> <i class="fa-solid fa-envelope"></i> pk0520342@gmail.com</p>
-                <p> <i class="fa-solid fa-square-phone"></i> +91 6207315936</p>
-                <p><a href="https://www.linkedin.com/feed/" target="_blank"><i class="fa-brands fa-linkedin"></i><b>Click To Go To My Linkedin Profile</b></a></p>
-
-                    <div class="social-icons">
-                        <a href="https://facebbok.com/"><i class="fa-solid fa-envelope"></i> </a>
-                         <a href=""> <i class="fa-solid fa-square-phone"></i> </a>
-                         <a href=""> <i class="fa-regular fa-message"></i>" </a>
-                     </div>
-
-                     <a href="imagep/pankaj resume.pdf" download class="btn btn2"> CV Downlode </a> <!-- attach downloadable file through button-->
-
+        <section class="content-section certifications-section" id="certifications" aria-labelledby="certifications-title">
+            <div class="container certification-grid">
+                <div class="section-heading">
+                    <p class="section-kicker">05 / Continued learning</p>
+                    <h2 id="certifications-title">Certifications</h2>
+                </div>
+                <div class="certification-list">
+                    <article class="certification-card">
+                        <span class="certification-mark" aria-hidden="true">01</span>
+                        <div>
+                            <h3>Python Programming</h3>
+                            <p>Infosys</p>
+                        </div>
+                    </article>
+                    <article class="certification-card">
+                        <span class="certification-mark" aria-hidden="true">02</span>
+                        <div>
+                            <h3>Introduction to Web Development</h3>
+                            <p>Great Learning Academy</p>
+                        </div>
+                    </article>
+                </div>
             </div>
+        </section>
 
+        <section class="content-section contact-section" id="contact" aria-labelledby="contact-title">
+            <div class="container contact-grid">
+                <div class="contact-copy">
+                    <p class="section-kicker">06 / Get in touch</p>
+                    <h2 id="contact-title">Let’s build<br><span>something useful.</span></h2>
+                    <p class="section-description">Have a question or want to connect? Send a message or reach me directly.</p>
+                    <div class="contact-links">
+                        <a href="mailto:pankajkumarsah6000@gmail.com"><span>Email</span>pankajkumarsah6000@gmail.com <span aria-hidden="true">↗</span></a>
+                        <a href="tel:+916207315936"><span>Phone</span>+91 62073 15936 <span aria-hidden="true">↗</span></a>
+                        <a href="https://github.com/pankajkumarsah6000" target="_blank" rel="noopener noreferrer"><span>GitHub</span>github.com/pankajkumarsah6000 <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
 
-            <div class="contact-right">
-                  <form name="submit-to-google-sheet">
-                    <input type="text" name="Name" placeholder="Your Name" required>
-                    <input type="email" name="Email" placeholder="Your email" required>
-                    <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
-                    <button type="submit" class="btn btn2"> Submit </button>
-                  </form>
-                  <span id="msg"></span>
+                <form class="contact-form" id="contact-form">
+                    <label for="contact-name">Your name</label>
+                    <input id="contact-name" name="Name" type="text" autocomplete="name" placeholder="Name" required>
+
+                    <label for="contact-email">Email address</label>
+                    <input id="contact-email" name="Email" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+                    <label for="contact-message">Message</label>
+                    <textarea id="contact-message" name="Message" rows="5" placeholder="How can I help?" required></textarea>
+
+                    <button class="button button-primary submit-button" type="submit">Send message <span aria-hidden="true">↗</span></button>
+                    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                </form>
             </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <a class="footer-brand" href="#home">Pankaj Kumar Sah</a>
+            <p>Designed and built with care.</p>
+            <a href="https://github.com/pankajkumarsah6000" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
-     </div>
-
-
-     <div class="copyright">
-        <p>Copyright <i class="fa-regular fa-copyright"></i> Pks All Right Reserved <i class="fa-solid fa-heart"></i></p>
-     </div>
-
-</div>
-
-
-
-
-    <script>
-        var tablinks= document.getElementsByClassName("tab-links");
-        var tabcontents= document.getElementsByClassName("tab-contents");
-        function opentab(tabname){
-            for(tablink of tablinks){
-                tablink.classList.remove("active-link");
-            }
-
-            for(tabcontent of tabcontents){
-                tabcontent.classList.remove("active-tab");
-            }
-            event.currentTarget.classList.add("active-link");
-            document.getElementById(tabname).classList.add("active-tab") }       
-        </script>
-
-
- <script>
-       var sidemenu = document.getElementById("sidemenu");
-       function openmenu(){
-        sidemenu.style.right="0";}
-
-       function closemenu(){
-        sidemenu.style.right="-200px";}
-
- </script>
-
-<script>
-    const scriptURL ='https://script.google.com/macros/s/AKfycbzdoeL02wtgwp4QXfbgRdGxGFYC5FmqsbCIjKSS7vHl13oTSUwtvTwFhfVmTaHyFMIf/exec'
-   const form = document.forms['submit-to-google-sheet']
-   const msg = document.getElementById("msg")
-    form.addEventListener('submit', e => {
-      e.preventDefault()
-      fetch(scriptURL, { method: 'POST', body: new FormData(form)})
-        .then(response => {
-            msg.innerHTML = "Message Send Successfully"
-            setTimeout(function(){
-                msg.innerHTML = ""
-            },5000)
-            form.reset()
-        })
-        .catch(error => console.error('Error!', error.message))
-    })
-  </script>
-
-
-
+    </footer>
 </body>
 </html>
