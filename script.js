@@ -2,10 +2,7 @@ const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector("#primary-nav");
 
 function closeNavigation() {
-    if (!menuToggle || !primaryNav) {
-        return;
-    }
-
+    if (!menuToggle || !primaryNav) return;
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", "Open navigation");
     primaryNav.classList.remove("is-open");
@@ -13,73 +10,40 @@ function closeNavigation() {
 
 if (menuToggle && primaryNav) {
     menuToggle.addEventListener("click", () => {
-        const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
-        menuToggle.setAttribute("aria-expanded", String(!isExpanded));
-        menuToggle.setAttribute("aria-label", isExpanded ? "Open navigation" : "Close navigation");
-        primaryNav.classList.toggle("is-open", !isExpanded);
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+        primaryNav.classList.toggle("is-open", !isOpen);
     });
 
     primaryNav.addEventListener("click", (event) => {
-        if (event.target instanceof Element && event.target.closest("a")) {
-            closeNavigation();
-        }
+        if (event.target instanceof Element && event.target.closest("a")) closeNavigation();
     });
 
     document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-            closeNavigation();
-        }
+        if (event.key === "Escape") closeNavigation();
     });
 
     window.addEventListener("resize", () => {
-        if (window.innerWidth > 900) {
-            closeNavigation();
-        }
+        if (window.innerWidth > 700) closeNavigation();
     });
 }
 
-const skillTabs = [...document.querySelectorAll("[data-skill-tab]")];
-const skillPanels = [...document.querySelectorAll("[data-skill-panel]")];
+const revealItems = document.querySelectorAll("[data-reveal]");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function activateSkillTab(selectedTab, moveFocus = false) {
-    const selectedCategory = selectedTab.dataset.skillTab;
+if (!reducedMotion && "IntersectionObserver" in window && revealItems.length) {
+    document.documentElement.classList.add("js-motion");
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
 
-    for (const tab of skillTabs) {
-        const isSelected = tab === selectedTab;
-        tab.setAttribute("aria-selected", String(isSelected));
-        tab.tabIndex = isSelected ? 0 : -1;
-    }
-
-    for (const panel of skillPanels) {
-        panel.hidden = panel.dataset.skillPanel !== selectedCategory;
-    }
-
-    if (moveFocus) {
-        selectedTab.focus();
-    }
+    revealItems.forEach((item) => revealObserver.observe(item));
 }
-
-skillTabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => activateSkillTab(tab));
-    tab.addEventListener("keydown", (event) => {
-        let nextIndex;
-
-        if (event.key === "ArrowRight") {
-            nextIndex = (index + 1) % skillTabs.length;
-        } else if (event.key === "ArrowLeft") {
-            nextIndex = (index - 1 + skillTabs.length) % skillTabs.length;
-        } else if (event.key === "Home") {
-            nextIndex = 0;
-        } else if (event.key === "End") {
-            nextIndex = skillTabs.length - 1;
-        } else {
-            return;
-        }
-
-        event.preventDefault();
-        activateSkillTab(skillTabs[nextIndex], true);
-    });
-});
 
 const contactForm = document.querySelector("#contact-form");
 const formStatus = document.querySelector("#form-status");
@@ -88,6 +52,7 @@ const contactScriptUrl = "https://script.google.com/macros/s/AKfycbzdoeL02wtgwp4
 if (contactForm && formStatus) {
     contactForm.addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (!contactForm.reportValidity()) return;
 
         const submitButton = contactForm.querySelector('button[type="submit"]');
         submitButton.disabled = true;
@@ -100,10 +65,7 @@ if (contactForm && formStatus) {
                 body: new FormData(contactForm)
             });
 
-            if (!response.ok) {
-                throw new Error(`Contact form request failed with status ${response.status}`);
-            }
-
+            if (!response.ok) throw new Error(`Contact form request failed with status ${response.status}`);
             formStatus.textContent = "Thanks — your message has been sent.";
             contactForm.reset();
         } catch (error) {
