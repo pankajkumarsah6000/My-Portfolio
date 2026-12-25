@@ -1,0 +1,26 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const root = path.resolve(__dirname, "..");
+
+test("homepage includes required profile and links", () => {
+  const page = fs.readFileSync(path.join(root, "app", "page.jsx"), "utf8");
+  assert.match(page, /Pankaj Kumar/);
+  assert.match(page, /Aspiring Data Analyst/);
+  assert.match(page, /Pankaj-Kumar-Sah-Resume\.pdf/);
+  assert.match(page, /github\.com\/pankajkumarsah6000/);
+  assert.match(page, /linkedin\.com\/in\/pankaj-kumar-sah-0325a2284/);
+});
+
+test("responsive stylesheet and theme variables exist", () => {
+  const css = fs.readFileSync(path.join(root, "app", "globals.css"), "utf8");
+  assert.match(css, /:root\[data-theme="light"\]/);
+  assert.match(css, /@media \(max-width: 720px\)/);
+  assert.match(css, /prefers-reduced-motion/);
+});
+
+test("resume PDF is available to the app", () => {
+  assert.ok(fs.existsSync(path.join(root, "public", "Pankaj-Kumar-Sah-Resume.pdf")));
+});
