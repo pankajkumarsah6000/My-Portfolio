@@ -20,6 +20,8 @@ const projects = [
     id: "campus",
     title: "Smart Campus Management System",
     category: "Full Stack",
+    categories: ["Full Stack"],
+    focus: "Campus workflows",
     description:
       "A role-based platform designed to bring campus workflows for students, faculty, administrators and parents into one place.",
     stack: "React, Java, Spring Boot",
@@ -31,6 +33,44 @@ const projects = [
       "Organized role-based access for students, faculty, administrators and parents.",
       "Connected key campus workflows such as attendance, exams, fees and timetables.",
       "Built an interface for clear navigation across campus information."
+    ]
+  },
+  {
+    id: "zomato",
+    title: "Zomato AI Data Engineering",
+    category: "Python",
+    categories: ["Python"],
+    focus: "End-to-end data pipeline",
+    description:
+      "An end-to-end Zomato-style batch data pipeline covering Amazon S3, Snowflake, dbt, Apache Airflow, OpenAI and Streamlit.",
+    stack: "Python, S3, Snowflake, dbt, Airflow",
+    modules: "Bronze, Silver, Gold, RAG, text-to-SQL",
+    github: "https://github.com/pankajkumarsah6000/zomato-ai-data-engineering-end-to-end-project-main",
+    overview:
+      "A data engineering project that moves Zomato-style data through a medallion warehouse architecture and exposes AI-powered analytics.",
+    process: [
+      "Loaded source CSV data into Amazon S3 and used Snowflake storage integration to load RAW tables.",
+      "Built dbt staging views and business-ready marts across the Silver and Gold layers.",
+      "Orchestrated loading and transformation with Apache Airflow and added AI review, RAG and text-to-SQL workflows."
+    ]
+  },
+  {
+    id: "exam",
+    title: "Online Exam System",
+    category: "Full Stack",
+    categories: ["Full Stack"],
+    focus: "Online assessments",
+    description:
+      "A PHP-based online examination system for student and admin workflows, quizzes and result management.",
+    stack: "PHP, MySQL, HTML, CSS, JavaScript",
+    modules: "Signup, quiz, admin, results",
+    github: "https://github.com/pankajkumarsah6000/Online-Exam-System",
+    overview:
+      "A web application for setting up online quizzes and managing student, admin and result workflows.",
+    process: [
+      "Built student and admin login workflows with PHP and MySQL.",
+      "Connected quiz setup and student examination flows.",
+      "Included result and feedback management screens."
     ]
   }
 ];
@@ -74,7 +114,9 @@ export default function Home() {
   const visibleProjects =
     filter === "All"
       ? projects
-      : projects.filter((project) => project.category === filter);
+      : projects.filter((project) =>
+          project.categories ? project.categories.includes(filter) : project.category === filter
+        );
 
   return (
     <>
@@ -313,7 +355,7 @@ export default function Home() {
 
             {visibleProjects.length ? (
               <motion.div className="project-grid" layout>
-                {visibleProjects.map((project) => (
+                {visibleProjects.map((project, index) => (
                   <motion.article
                     className="project-card"
                     key={project.id}
@@ -322,10 +364,12 @@ export default function Home() {
                     animate={{ opacity: 1, y: 0 }}
                   >
                     <div className="project-topline">
-                      <span className="project-index">01</span>
+                      <span className="project-index">
+                        {String(projects.indexOf(project) + 1).padStart(2, "0")}
+                      </span>
                       <span className="project-label">{project.category}</span>
                     </div>
-                    <div className="project-art" aria-label="Interactive-style campus management preview">
+                    <div className="project-art" aria-label={`${project.title} project preview`}>
                       <div className="art-window">
                         <div className="art-bar"><i /><i /><i /><span>campus / overview</span></div>
                         <div className="art-content">
@@ -342,7 +386,7 @@ export default function Home() {
                       <h3>{project.title}</h3>
                       <p>{project.description}</p>
                       <div className="project-facts">
-                        <div><span>Focus</span><strong>Campus workflows</strong></div>
+                        <div><span>Focus</span><strong>{project.focus}</strong></div>
                         <div><span>Stack</span><strong>{project.stack}</strong></div>
                         <div><span>Includes</span><strong>{project.modules}</strong></div>
                       </div>

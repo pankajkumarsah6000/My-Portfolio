@@ -14,6 +14,14 @@ test("homepage includes required profile and links", () => {
   assert.match(page, /linkedin\.com\/in\/pankaj-kumar-sah-0325a2284/);
 });
 
+test("homepage includes both requested GitHub projects", () => {
+  const page = fs.readFileSync(path.join(root, "app", "page.jsx"), "utf8");
+  assert.match(page, /Zomato AI Data Engineering/);
+  assert.match(page, /zomato-ai-data-engineering-end-to-end-project-main/);
+  assert.match(page, /Online Exam System/);
+  assert.match(page, /Online-Exam-System/);
+});
+
 test("responsive stylesheet and theme variables exist", () => {
   const css = fs.readFileSync(path.join(root, "app", "globals.css"), "utf8");
   assert.match(css, /:root\[data-theme="light"\]/);
