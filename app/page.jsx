@@ -273,18 +273,18 @@ export default function Home() {
             </div>
             <div className="about-copy">
               <p className="about-lead">
-                I am currently pursuing <strong>MCA Core</strong> at K.R. Mangalam University,
-                Gurugram (2025–2027).
+                I am currently pursuing an <strong>MCA (Core)</strong> at K.R. Mangalam
+                University, Gurugram (2025–2027).
               </p>
               <p>
-                I hold a BCA from ISM Patna and am building a foundation in
-                data cleaning, exploratory analysis, SQL, Excel, Python and
-                dashboard visualization.
+                I hold a <strong>Bachelor of Computer Applications (BCA)</strong> degree from
+                ISM Patna. I am developing practical skills in data cleaning, exploratory
+                data analysis (EDA), SQL, Excel, Python, and dashboard development.
               </p>
               <p>
-                I am seeking internship and full-time opportunities where I can
-                learn from experienced teams and contribute through clear,
-                practical analysis.
+                I am seeking internship and entry-level full-time opportunities where I can
+                learn from experienced professionals and contribute through clear,
+                data-driven analysis.
               </p>
               <a className="text-link" href="#education">
                 Explore education <ArrowUpRight size={14} />
