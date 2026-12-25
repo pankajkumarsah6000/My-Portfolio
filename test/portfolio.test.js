@@ -6,7 +6,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 
 test("homepage includes required profile and links", () => {
-  const page = fs.readFileSync(path.join(root, "app", "page.jsx"), "utf8");
+  const page = fs.readFileSync(path.join(root, "public", "index.html"), "utf8");
   assert.match(page, /Pankaj Kumar/);
   assert.match(page, /Aspiring Data Analyst/);
   assert.match(page, /Pankaj-Kumar-Sah-Resume\.pdf/);
@@ -15,18 +15,24 @@ test("homepage includes required profile and links", () => {
 });
 
 test("homepage includes both requested GitHub projects", () => {
-  const page = fs.readFileSync(path.join(root, "app", "page.jsx"), "utf8");
+  const page = fs.readFileSync(path.join(root, "public", "index.html"), "utf8");
   assert.match(page, /Zomato AI Data Engineering/);
   assert.match(page, /zomato-ai-data-engineering-end-to-end-project-main/);
   assert.match(page, /Online Exam System/);
   assert.match(page, /Online-Exam-System/);
 });
 
-test("responsive stylesheet and theme variables exist", () => {
-  const css = fs.readFileSync(path.join(root, "app", "globals.css"), "utf8");
+test("static page uses standalone CSS and JavaScript", () => {
+  const page = fs.readFileSync(path.join(root, "public", "index.html"), "utf8");
+  assert.match(page, /href="style\.css"/);
+  assert.match(page, /src="script\.js" defer/);
+  const css = fs.readFileSync(path.join(root, "public", "style.css"), "utf8");
   assert.match(css, /:root\[data-theme="light"\]/);
   assert.match(css, /@media \(max-width: 720px\)/);
   assert.match(css, /prefers-reduced-motion/);
+  const script = fs.readFileSync(path.join(root, "public", "script.js"), "utf8");
+  assert.match(script, /data-filter/);
+  assert.match(script, /IntersectionObserver/);
 });
 
 test("resume PDF is available to the app", () => {
